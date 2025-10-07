@@ -2,6 +2,10 @@ library(strucchange)
 library(ggplot2)
 library(ggtext)
 
+# ------------------------------------------------------------------------------
+# Test Estimates (Naive SEs)
+# ------------------------------------------------------------------------------
+
 df <- read.csv("sp500.csv")
 
 bp <- breakpoints(value_1usd ~ year, data = df)
@@ -12,9 +16,10 @@ confint(bp)
 
 df$year[bp$breakpoints]
 
-break_years <- df$year[bp$breakpoints]
+# ------------------------------------------------------------------------------
+# Visualization
+# ------------------------------------------------------------------------------
 
-# Emoji PNG for 🤔 
 emoji <- "https://twemoji.maxcdn.com/v/latest/72x72/1f914.png"
 
 break_labels <- c(
@@ -68,3 +73,21 @@ ggsave("sp500.png",
        width = 20,
        height = 10,
        unit = "cm")
+
+# ------------------------------------------------------------------------------
+# Robustness Tests
+# ------------------------------------------------------------------------------
+
+library(sandwich)
+library(lmtest)
+
+m <- lm(value_1usd ~ year, data = df)
+bgtest(m, order = 5)   
+bptest(m)              
+coeftest(m, vcov. = vcovHAC(m))  
+
+df$lv <- log(df$value_1usd)
+logbp <- breakpoints(lv ~ year, data = df)  
+summary(logbp)
+confint(logbp)
+df$year[logbp$breakpoints]

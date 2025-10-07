@@ -1,6 +1,6 @@
 # S&P 500 Breakpoints
 
-Detects Bai–Perron structural breaks in the **value of $1 invested (1970 base)** for the S&P 500 and saves a figure with vertical lines and HTML-annotated labels.
+Detects Bai–Perron structural breaks in the **value of $1 invested (1970 base)** for the S&P 500 and saves a figure with vertical lines and HTML-annotated labels. Run with naive SEs, robustness tests at the end. 
 
 ![Output figure](sp500.png)
 
@@ -31,6 +31,7 @@ Install:
 - Replace the emoji PNG URL to change the icon
 - Adjust label heights in `annot_df$y`
 - Tweak line style in `geom_vline()`
+- Run with LOG breaks
 
 ## Data Source(s)
 
